@@ -93,6 +93,8 @@ Copia el código, pégalo en Python y ejecútalo.
 
 ¿No tienes Python instalado? Pégalo en cualquier intérprete de Python en línea.
 
+O pídele a una IA que lo ejecute por ti: pégale el código y escribe «ejecuta este código y dime cómo termina». El poema también puede correr en otra mente.
+
 O descarga el archivo y escribe:
 
 ```bash

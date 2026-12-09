@@ -26,6 +26,8 @@
   button:hover { color:#fff; border-color:#666; }
   .invita { margin:1.5rem 0 0; color:#aaa; font-size:.9rem; }
   .invita code { color:#e6e6e6; }
+  button.ia { position:static; margin-right:.6rem; }
+  .nota { color:#666; font-size:.8rem; }
   footer { margin-top:4rem; color:#555; font-size:.8rem; }
 </style>
 </head>
@@ -84,12 +86,30 @@ raise SystemExit(&quot;404: metáfora no encontrada&quot;)</code></pre>
 
   <p class="invita">Copia el código, pégalo en Python y ejecútalo.<br>
   ¿No tienes Python? Pégalo en cualquier intérprete de Python en línea.<br>
+  O pídele a una IA que lo ejecute por ti: el poema también puede correr en otra mente.<br>
   Lo que pase al final es parte del poema.</p>
+  <p class="invita"><button id="copiarIA" type="button" class="ia">copiar para una IA</button>
+  <span class="nota">copia el código con la instrucción: «ejecuta este código y dime cómo termina».</span></p>
 
   <footer>Metáfora 404</footer>
 </main>
 <script>
   const btn = document.getElementById('copiar');
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = texto; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+  }
+  const btnIA = document.getElementById('copiarIA');
+  btnIA.addEventListener('click', async () => {
+    await copiar('Ejecuta este código de Python y dime exactamente qué ocurre y cómo termina:\n\n' + document.getElementById('codigo').textContent);
+    btnIA.textContent = 'copiado: pégalo en tu IA';
+    setTimeout(() => btnIA.textContent = 'copiar para una IA', 2200);
+  });
   btn.addEventListener('click', async () => {
     const texto = document.getElementById('codigo').textContent;
     try { await navigator.clipboard.writeText(texto); }
