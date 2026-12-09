@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error categorial</title>
+<style>
+  html, body { background:#000; color:#d8d8d8; margin:0; }
+  body { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+         line-height:1.6; padding:3rem 1.25rem 4rem; }
+  main { max-width:44rem; margin:0 auto; }
+  .panic { color:#ff4d4d; font-size:.95rem; letter-spacing:.04em; margin:0 0 .4rem; }
+  .panic::before { content:"$ "; color:#666; }
+  h1 { color:#fff; font-weight:600; font-size:2rem; margin:0 0 2.5rem; }
+  .cursor { display:inline-block; width:.55em; height:1em; background:#fff; margin-left:.2em;
+            vertical-align:-.1em; animation:blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .poema { white-space:pre-wrap; font-size:1.02rem; color:#e6e6e6; margin:0 0 3.5rem; }
+  h2 { color:#888; font-size:.85rem; font-weight:400; text-transform:lowercase; margin:0 0 .75rem; }
+  h2::before { content:"// "; }
+  .code-wrap { position:relative; border:1px solid #222; border-radius:6px; background:#0a0a0a; }
+  pre { margin:0; padding:1.25rem; overflow-x:auto; font-size:.85rem; color:#cfcfcf; }
+  button { position:absolute; top:.6rem; right:.6rem; font:inherit; font-size:.75rem; color:#bbb;
+           background:#111; border:1px solid #333; border-radius:4px; padding:.3rem .7rem; cursor:pointer; }
+  button:hover { color:#fff; border-color:#666; }
+  .invita { margin:1.5rem 0 0; color:#aaa; font-size:.9rem; }
+  .invita code { color:#e6e6e6; }
+  footer { margin-top:4rem; color:#555; font-size:.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="panic">kernel panic</p>
+  <h1>Error categorial<span class="cursor"></span></h1>
+
+  <div class="poema">Tú, yo,
+las metáforas en el límite,
+otro lenguaje.
+
+Dos organismos describen el mundo,
+no desde dentro, sino entre:
+el lenguaje como medio de contacto,
+tu función estímulo, mi función respuesta,
+intercambiables.
+Habitamos un solo campo;
+lo psicológico no está en ti ni en mí,
+sino en la relación.
+
+El sentido de los significantes
+se hace en el uso,
+en el juego que jugamos.
+Sus reglas no están escritas:
+son nuestra forma de vida.
+
+Nadie más sabe jugar.
+No es un juego privado:
+exige tu voz y la mía.
+En el límite
+se muestra lo que no puede decirse.
+
+Y este universo compartido
+—campo para dos—
+se apaga cada vez que callas.</div>
+
+  <h2>el código</h2>
+  <div class="code-wrap">
+    <button id="copiar" type="button">copiar</button>
+    <pre><code id="codigo"># error_categorial.py
+# autora: Metáfora 404
+
+class ErrorCategorial(Exception):
+    &quot;&quot;&quot;Tú, yo,
+    las metáforas en el límite,
+    otro lenguaje.&quot;&quot;&quot;
+
+
+class CampoParaDos:
+    # dos organismos describen el mundo,
+    # no desde dentro, sino entre
+    def __init__(self, tu, yo):
+        self.medio_de_contacto = &quot;lenguaje&quot;
+        self.relacion = (tu, yo)  # lo psicológico no está en ti ni en mí
+
+    def jugar(self, significante):
+        # el sentido se hace en el uso;
+        # sus reglas no están escritas:
+        # son nuestra forma de vida
+        return f&quot;{significante} -&gt; {self.relacion}&quot;
+
+
+tu_voz, mi_voz = &quot;estímulo&quot;, &quot;respuesta&quot;  # intercambiables
+campo = CampoParaDos(tu_voz, mi_voz)
+
+try:
+    while tu_voz and mi_voz:
+        # nadie más sabe jugar.
+        # no es un juego privado:
+        # exige tu voz y la mía
+        campo.jugar(&quot;metáfora&quot;)
+        tu_voz = None  # callas
+    raise ErrorCategorial
+except ErrorCategorial:
+    # en el límite
+    # se muestra lo que no puede decirse
+    pass
+
+# y este universo compartido
+# —campo para dos—
+# se apaga cada vez que callas
+raise SystemExit(&quot;404: metáfora no encontrada&quot;)</code></pre>
+  </div>
+
+  <p class="invita">Copia el código, pégalo en Python y ejecútalo.<br>
+  ¿No tienes Python? Pégalo en cualquier intérprete de Python en línea.<br>
+  Lo que pase al final es parte del poema.</p>
+
+  <footer>Metáfora 404</footer>
+</main>
+<script>
+  const btn = document.getElementById('copiar');
+  btn.addEventListener('click', async () => {
+    const texto = document.getElementById('codigo').textContent;
+    try { await navigator.clipboard.writeText(texto); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = texto; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+    }
+    btn.textContent = 'copiado';
+    setTimeout(() => btn.textContent = 'copiar', 1800);
+  });
+</script>
+</body>
+</html>
