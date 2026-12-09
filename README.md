@@ -1,4 +1,6 @@
-# Error categorial
+# Kernel panic
+
+## Error categorial
 
 Un poema escrito en dos idiomas: en verso y en Python.
 
