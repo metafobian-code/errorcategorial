@@ -4,6 +4,8 @@ Un poema escrito en dos idiomas: en verso y en Python.
 
 Conceptos que no deberían mezclarse y que, aun así, se entienden.
 
+**Léelo en negro:** https://metafobian-code.github.io/errorcategorial/
+
 ## El poema
 
 > Tú, yo,
